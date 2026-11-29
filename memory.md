@@ -321,3 +321,58 @@ TOTAL                       2234        164      225
 - `outputs/charts/dashboard_combined.png` — **GENERATED** — 2×2 combined chart
 
 ---
+
+
+## Phase 6: Documentation & Final Polish
+
+**Date**: 2026-11-29
+**Branch**: `phase6/documentation-and-final-polish`
+
+### What was done
+
+1. **Created pipeline architecture documentation** (`documentation/pipeline_architecture.md`):
+   - System overview with ASCII architecture diagram
+   - Detailed description of all 5 pipeline components (generation, validation, ETL, analysis, database)
+   - Data flow diagram showing how data moves through the system
+   - File dependency graph
+   - Error handling strategy table
+   - Full "How to Run" instructions
+   - Technology stack summary
+
+2. **Finalized README.md**:
+   - Complete project structure with all files listed
+   - Quick Start guide (6 steps from clone to dashboard)
+   - Phase table with branch names and PR numbers
+   - Key results summary (chain revenue, issues found, etc.)
+   - Schema diagram
+   - Links to all documentation files
+
+3. **Verified end-to-end pipeline**:
+   - Ran all 5 scripts in order: generate → load → sales → inventory → dashboard
+   - Confirmed all outputs generated correctly
+   - Verified all documentation is consistent
+
+### Strategy & Methodology
+- **Documentation-as-code**: All docs in markdown, versioned alongside the code.
+- **Self-documenting structure**: Directory layout and file names make the project navigable without external guides.
+- **Comprehensive README**: Serves as the single entry point — anyone can clone and run in 5 minutes.
+
+### Files Changed
+- `documentation/pipeline_architecture.md` — **NEW** — Complete pipeline architecture guide
+- `README.md` — **UPDATED** — Comprehensive final README with all phases, results, and instructions
+
+---
+
+## Project Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases | 6 |
+| Pull requests | 6 (all merged to main) |
+| SQL query files | 4 |
+| Python scripts | 6 |
+| Documentation files | 3 |
+| Total queries written | 20+ |
+| Data quality issues handled | 225 |
+| Charts generated | 8 |
+| Output files | 20+ |
