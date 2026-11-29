@@ -1,0 +1,6 @@
+store_id,store_name,location,total_revenue,total_transactions,total_units_sold
+2,Banjara Hills Store,Banjara Hills,225455.0,373,2084
+1,HITEC City Store,HITEC City,213865.0,337,1874
+3,Ameerpet Store,Ameerpet,211850.0,372,2080
+5,Dilsukhnagar Store,Dilsukhnagar,211585.0,380,2016
+4,Kukatpally Store,Kukatpally,210590.0,384,2125

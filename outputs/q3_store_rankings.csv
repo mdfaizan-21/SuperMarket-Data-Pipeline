@@ -1,0 +1,6 @@
+store_name,location,total_revenue,transaction_count,revenue_rank,transaction_rank,avg_transaction_value
+Banjara Hills Store,Banjara Hills,225455.0,373,1,3,604.44
+HITEC City Store,HITEC City,213865.0,337,2,5,634.61
+Ameerpet Store,Ameerpet,211850.0,372,3,4,569.49
+Dilsukhnagar Store,Dilsukhnagar,211585.0,380,4,2,556.8
+Kukatpally Store,Kukatpally,210590.0,384,5,1,548.41
