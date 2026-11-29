@@ -64,3 +64,98 @@ This file tracks all changes, strategies, methodologies, and implementation deta
 - `.gitkeep` files — **NEW** — Preserve empty directory structure
 
 ---
+
+
+## Phase 2: Data Generation & ETL Pipeline
+
+**Date**: 2026-11-29
+**Branch**: `phase2/data-generation-and-etl-pipeline`
+
+### What was done
+
+1. **Enhanced the sample data generator** (`scripts/generate_sample_data.py`):
+   - Based on the provided reference generator with added data quality issues
+   - Added `random.seed(42)` for reproducible data generation
+   - Added 5 future dates (2025) in sales transactions
+   - Added 3 invalid store_id references (store_id=99)
+   - Added 2 negative quantity records
+   - Added missing contact_person for supplier_id 3
+   - Total: 10 distinct types of data quality issues across 6 CSV files
+
+2. **Updated the database schema** (`database/create_schema.sql` v2):
+   - Aligned columns to match the actual CSV data sources
+   - Removed columns not present in data: `stores.phone`, `stores.opening_date`, `suppliers.email`, `suppliers.address`, `sales_transactions.payment_method`
+   - Added `total_amount` to sales_transactions (computed field in CSV)
+   - Simplified purchase_orders to match CSV: `po_id, supplier_id, order_date, delivery_date`
+
+3. **Built the data validation module** (`scripts/data_validation.py`):
+   - 7 validation functions, each returns `(clean_rows, issues)` or `(valid_rows, rejected_rows, issues)`
+   - `check_duplicates()` — Composite key-based duplicate detection
+   - `check_missing_values()` — NULL/empty field detection with optional defaults
+   - `check_positive_number()` — Positive value enforcement with configurable fix strategies
+   - `check_date_range()` — Date boundary validation
+   - `check_referential_integrity()` — Foreign key validation against loaded ID sets
+   - `normalize_phone()` — Phone format standardization (strip country codes)
+   - `validate_total_amount()` — Cross-field calculation verification
+   - `summarize_issues()` — Aggregation helper for reporting
+
+4. **Built the ETL pipeline** (`scripts/data_loader.py`):
+   - Class-based design (`MegaMartETL`) with separate methods per table
+   - Loads tables in dependency order: stores → suppliers → products → sales → inventory → POs
+   - Dual logging: detailed DEBUG to file, summary INFO to console
+   - Saves cleaned data to `data/processed/` as CSV files
+   - Generates comprehensive summary report with counts by table and issue type
+   - Database verification step (confirms row counts after loading)
+
+5. **Executed the full pipeline** successfully:
+   - Generated 2,398 raw records across 6 CSV files
+   - Identified and handled 225 data quality issues
+   - Loaded 2,234 clean records into SQLite
+   - Rejected 164 records (duplicates, invalid refs, future dates, bad values)
+
+6. **Wrote the data cleaning report** (`documentation/data_cleaning_report.md`):
+   - Executive summary with before/after counts
+   - Detailed analysis of each issue type
+   - Documented every cleaning decision with rationale
+   - Recommendations for upstream data quality improvements
+
+### Strategy & Methodology
+
+- **Schema-data alignment**: Updated the Phase 1 schema to match the actual CSV structure from the data generator. This is a realistic workflow — you design a schema from requirements, then refine it when you receive real data.
+- **Cascading validation**: Tables are loaded in FK dependency order. When product 1007 (zero price) was rejected, all 139 sales transactions referencing it were automatically rejected by the FK validator — demonstrating defense-in-depth.
+- **Fix vs. Reject strategy**: Recoverable issues (negative price → absolute value, inconsistent phone format → normalize) are fixed and loaded. Irrecoverable issues (zero price, future dates, non-existent store IDs, negative quantities) are rejected and logged.
+- **Reproducibility**: `random.seed(42)` ensures the same data is generated every time, making the pipeline deterministic and testable.
+
+### Key Design Decisions
+| Decision | Rationale |
+|----------|-----------|
+| Composite key for duplicate detection | Using `(store_id, product_id, qty, price, date)` catches duplicates even with different transaction_ids |
+| Reject zero prices, fix negative | Zero can't be meaningfully corrected; negative likely a sign error |
+| Reject future dates entirely | No reasonable auto-correction for wrong-year dates |
+| Cascading FK rejection | Maintaining referential integrity is non-negotiable; better to lose data than load inconsistent records |
+| Load order: stores/suppliers first | Dimension tables must exist before fact tables to validate FK references |
+| Dual logging (file + console) | Console shows progress; file captures every issue for auditing |
+
+### Pipeline Results Summary
+```
+Table                     Loaded   Rejected   Issues
+stores                         5          0        1
+suppliers                      5          0        3
+products                      13          1        2
+sales_transactions          1846        158      158
+inventory                     65          5        5
+purchase_orders              300          0       56
+TOTAL                       2234        164      225
+```
+
+### Files Changed
+- `scripts/generate_sample_data.py` — **NEW** — Enhanced data generator with 10 quality issue types
+- `scripts/data_validation.py` — **NEW** — 7 validation functions + summary helper
+- `scripts/data_loader.py` — **NEW** — Full ETL pipeline with logging and reporting
+- `database/create_schema.sql` — **UPDATED** — Schema v2 aligned with actual CSV data
+- `documentation/data_cleaning_report.md` — **NEW** — Comprehensive cleaning report
+- `data/raw/*.csv` — **GENERATED** — 6 raw CSV files (2,398 total records)
+- `data/processed/*.csv` — **GENERATED** — 6 cleaned CSV files
+- `outputs/etl_log.txt` — **GENERATED** — Detailed ETL execution log
+
+---
