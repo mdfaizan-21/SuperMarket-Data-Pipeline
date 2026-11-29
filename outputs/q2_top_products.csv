@@ -1,0 +1,6 @@
+product_id,product_name,category,total_quantity_sold,total_revenue,sold_in_stores
+1010,Mineral Water 1L,Beverages,838,20950.0,5
+1013,Shampoo 200ml,Personal Care,830,99600.0,5
+1012,Biscuits Mix 200g,Snacks,825,33000.0,5
+1002,Wheat Flour 1kg,Groceries,803,28105.0,5
+1011,Lays Chips 40g,Snacks,799,23970.0,5

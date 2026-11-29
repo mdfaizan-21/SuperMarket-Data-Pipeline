@@ -159,3 +159,55 @@ TOTAL                       2234        164      225
 - `outputs/etl_log.txt` — **GENERATED** — Detailed ETL execution log
 
 ---
+
+
+## Phase 3: Sales Performance Analysis
+
+**Date**: 2026-11-29
+**Branch**: `phase3/sales-performance-analysis`
+
+### What was done
+
+1. **Created SQL analysis queries** (`database/sales_analysis.sql`):
+   - Q1: Store revenue rankings — `SUM(qty * price)` grouped by store
+   - Q2: Top 5 best-selling products — aggregate quantity, rank descending
+   - Q3: Store rankings — `RANK()` window function on revenue and transaction count
+   - Q4: Top products per store — `ROW_NUMBER() OVER (PARTITION BY store_id)` to get top 3 per store
+   - Q5: Month-on-month trends — `LAG()` window function for MoM growth percentage
+   - Q6: Product diversity — `COUNT(DISTINCT product_id)` per store
+
+2. **Built Python sales reporter** (`scripts/sales_reporter.py`):
+   - Executes all 6 queries against the SQLite database
+   - Saves each result as a CSV file in `outputs/`
+   - Generates 3 matplotlib charts (bar, horizontal bar, line)
+   - Produces a markdown insights report with tables and recommendations
+   - Handles missing matplotlib gracefully (skips charts, still runs queries)
+
+3. **Generated outputs**:
+   - 6 CSV result files (`q1_store_revenue.csv` through `q6_product_diversity.csv`)
+   - 3 chart images (store revenue comparison, top products bar, monthly trends)
+   - Sales insights markdown report with key findings and recommendations
+
+### Key Findings
+- **Top revenue store**: Banjara Hills Store (₹225,455) — upscale residential area
+- **Lowest revenue store**: Kukatpally Store (₹210,590) — but has highest transaction count (384)
+- **Top product**: Mineral Water 1L (838 units) — high volume, low price
+- **Most valuable product**: Basmati Rice 5kg — highest revenue contributor across all stores
+- **All stores sell 13 unique products** across 7 categories — equal product diversity
+
+### Strategy & Methodology
+- **Window functions for ranking**: Used `RANK()` and `ROW_NUMBER()` for multi-dimensional store/product rankings without subqueries.
+- **LAG() for trend analysis**: Month-over-month comparison using `LAG()` window function partitioned by store.
+- **Charts for visual storytelling**: Bar charts for comparisons, line charts for trends — the most effective chart types for this data.
+- **Automated insights**: The report generator programmatically extracts key findings from query results, making it repeatable.
+
+### Files Changed
+- `database/sales_analysis.sql` — **NEW** — 6 analysis queries with detailed comments
+- `scripts/sales_reporter.py` — **NEW** — Query executor, CSV exporter, chart generator, insights reporter
+- `outputs/q1_store_revenue.csv` through `q6_product_diversity.csv` — **GENERATED**
+- `outputs/charts/store_revenue_comparison.png` — **GENERATED**
+- `outputs/charts/top_products_bar.png` — **GENERATED**
+- `outputs/charts/monthly_trends.png` — **GENERATED**
+- `outputs/sales_insights.md` — **GENERATED** — Key findings and recommendations
+
+---

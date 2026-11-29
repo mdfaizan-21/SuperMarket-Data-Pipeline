@@ -1,0 +1,16 @@
+store_name,rank_in_store,product_name,category,product_revenue,units_sold
+Ameerpet Store,1,Basmati Rice 5kg,Groceries,65700.0,146
+Ameerpet Store,2,Shampoo 200ml,Personal Care,24600.0,205
+Ameerpet Store,3,Paneer 250g,Dairy,23580.0,131
+Banjara Hills Store,1,Basmati Rice 5kg,Groceries,69750.0,155
+Banjara Hills Store,2,Refined Oil 1L,Cooking Oil,30525.0,165
+Banjara Hills Store,3,Paneer 250g,Dairy,24480.0,136
+Dilsukhnagar Store,1,Basmati Rice 5kg,Groceries,63900.0,142
+Dilsukhnagar Store,2,Refined Oil 1L,Cooking Oil,30340.0,164
+Dilsukhnagar Store,3,Paneer 250g,Dairy,27000.0,150
+HITEC City Store,1,Basmati Rice 5kg,Groceries,66150.0,147
+HITEC City Store,2,Refined Oil 1L,Cooking Oil,35520.0,192
+HITEC City Store,3,Paneer 250g,Dairy,29340.0,163
+Kukatpally Store,1,Basmati Rice 5kg,Groceries,45900.0,102
+Kukatpally Store,2,Paneer 250g,Dairy,36180.0,201
+Kukatpally Store,3,Refined Oil 1L,Cooking Oil,27010.0,146
