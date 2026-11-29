@@ -1,0 +1,314 @@
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     | MegaMart ETL Pipeline - Starting
+2026-11-29 13:21:42 | INFO     | Timestamp: 2026-11-29 13:21:42
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     | Connected to database: C:\Users\mf781\Data Mart WareHouse\database\megamart.db
+2026-11-29 13:21:42 | INFO     | Database schema created successfully
+2026-11-29 13:21:42 | INFO     | 
+============================================================
+2026-11-29 13:21:42 | INFO     | Loading: stores
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     |   Read 5 rows from stores.csv
+2026-11-29 13:21:42 | INFO     |   Found 1 issue(s) in stores:
+2026-11-29 13:21:42 | DEBUG    |     Row     4 | MISSING_VALUE          | manager_name       | Missing value for 'manager_name' | Action: kept as NULL
+2026-11-29 13:21:42 | INFO     |   Loaded 5 stores into database
+2026-11-29 13:21:42 | INFO     | 
+============================================================
+2026-11-29 13:21:42 | INFO     | Loading: suppliers
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     |   Read 5 rows from suppliers.csv
+2026-11-29 13:21:42 | INFO     |   Found 3 issue(s) in suppliers:
+2026-11-29 13:21:42 | DEBUG    |     Row     3 | MISSING_VALUE          | contact_person     | Missing value for 'contact_person' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row     2 | FORMAT_INCONSISTENCY   | phone              | Inconsistent phone format: '+91-9000000002' | Action: normalized to: '9000000002'
+2026-11-29 13:21:42 | DEBUG    |     Row     4 | FORMAT_INCONSISTENCY   | phone              | Inconsistent phone format: '919000000004' | Action: normalized to: '9000000004'
+2026-11-29 13:21:42 | INFO     |   Loaded 5 suppliers into database
+2026-11-29 13:21:42 | INFO     | 
+============================================================
+2026-11-29 13:21:42 | INFO     | Loading: products
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     |   Read 14 rows from products.csv
+2026-11-29 13:21:42 | INFO     |   Found 2 issue(s) in products:
+2026-11-29 13:21:42 | DEBUG    |     Row     5 | INVALID_PRICE          | unit_price         | Invalid value: -100.0 | Action: corrected to absolute value: 100.0
+2026-11-29 13:21:42 | DEBUG    |     Row     7 | INVALID_PRICE          | unit_price         | Zero value cannot be fixed with absolute | Action: rejected
+2026-11-29 13:21:42 | INFO     |   Loaded 13 products, rejected 1
+2026-11-29 13:21:42 | INFO     | 
+============================================================
+2026-11-29 13:21:42 | INFO     | Loading: sales_transactions
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     |   Read 2004 rows from sales_transactions.csv
+2026-11-29 13:21:42 | INFO     |   Found 158 issue(s) in sales_transactions:
+2026-11-29 13:21:42 | DEBUG    |     Row   293 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 258: {'store_id': '4', 'product_id': '1014', 'quantity_sold': '9', 'unit_price': '35.0', 'sale_date': '2024-01-19'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row   501 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 500: {'store_id': '2', 'product_id': '1013', 'quantity_sold': '3', 'unit_price': '120.0', 'sale_date': '2025-06-25'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row   510 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 276: {'store_id': '4', 'product_id': '1006', 'quantity_sold': '9', 'unit_price': '120.0', 'sale_date': '2024-05-16'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1002 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 1001: {'store_id': '3', 'product_id': '1010', 'quantity_sold': '9', 'unit_price': '25.0', 'sale_date': '2024-06-13'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1046 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 288: {'store_id': '2', 'product_id': '1007', 'quantity_sold': '3', 'unit_price': '45.0', 'sale_date': '2024-02-08'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1063 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 36: {'store_id': '2', 'product_id': '1008', 'quantity_sold': '1', 'unit_price': '65.0', 'sale_date': '2024-05-14'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1414 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 207: {'store_id': '1', 'product_id': '1002', 'quantity_sold': '5', 'unit_price': '35.0', 'sale_date': '2024-04-23'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1503 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 1502: {'store_id': '3', 'product_id': '1008', 'quantity_sold': '3', 'unit_price': '65.0', 'sale_date': '2024-03-08'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1708 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 652: {'store_id': '1', 'product_id': '1005', 'quantity_sold': '6', 'unit_price': '185.0', 'sale_date': '2024-12-20'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1844 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 1078: {'store_id': '4', 'product_id': '1009', 'quantity_sold': '7', 'unit_price': '85.0', 'sale_date': '2024-10-09'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1858 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 1069: {'store_id': '4', 'product_id': '1009', 'quantity_sold': '8', 'unit_price': '85.0', 'sale_date': '2024-10-20'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1882 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 1308: {'store_id': '1', 'product_id': '1005', 'quantity_sold': '8', 'unit_price': '185.0', 'sale_date': '2024-07-14'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  1918 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 266: {'store_id': '4', 'product_id': '1012', 'quantity_sold': '8', 'unit_price': '40.0', 'sale_date': '2024-03-03'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row  2004 | DUPLICATE              | store_id, product_id, quantity_sold, unit_price, sale_date | Duplicate of row 2003: {'store_id': '4', 'product_id': '1003', 'quantity_sold': '6', 'unit_price': '55.0', 'sale_date': '2024-11-16'} | Action: removed
+2026-11-29 13:21:42 | DEBUG    |     Row    50 | FUTURE_DATE            | sale_date          | Future date detected: 2025-01-08 (max allowed: 2024-12-31) | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   200 | FUTURE_DATE            | sale_date          | Future date detected: 2025-04-07 (max allowed: 2024-12-31) | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   499 | FUTURE_DATE            | sale_date          | Future date detected: 2025-06-25 (max allowed: 2024-12-31) | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   798 | FUTURE_DATE            | sale_date          | Future date detected: 2025-04-19 (max allowed: 2024-12-31) | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1196 | FUTURE_DATE            | sale_date          | Future date detected: 2025-06-05 (max allowed: 2024-12-31) | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    99 | INVALID_REFERENCE      | store_id           | References non-existent store_id=99 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   397 | INVALID_REFERENCE      | store_id           | References non-existent store_id=99 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   894 | INVALID_REFERENCE      | store_id           | References non-existent store_id=99 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row     3 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row     7 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    19 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    24 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    27 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    31 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    70 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    71 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   110 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   157 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   158 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   159 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   190 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   194 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   227 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   245 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   266 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   269 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   281 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   285 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   289 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   307 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   363 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   368 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   369 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   372 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   375 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   398 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   407 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   413 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   446 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   454 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   469 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   483 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   488 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   501 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   521 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   557 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   564 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   569 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   599 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   600 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   612 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   627 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   651 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   667 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   669 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   674 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   681 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   691 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   695 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   700 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   706 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   735 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   738 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   752 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   766 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   779 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   781 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   805 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   831 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   832 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   839 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   892 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   902 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   905 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   915 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   939 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   953 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1020 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1039 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1069 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1075 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1088 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1093 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1118 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1127 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1141 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1156 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1159 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1164 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1178 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1201 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1248 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1250 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1273 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1301 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1303 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1326 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1331 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1339 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1345 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1352 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1368 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1385 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1386 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1401 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1410 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1420 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1446 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1451 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1472 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1504 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1553 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1576 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1579 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1582 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1584 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1609 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1613 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1632 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1644 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1661 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1676 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1685 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1696 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1732 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1749 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1798 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1817 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1819 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1821 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1826 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1827 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1828 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1840 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1867 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1871 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1899 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1930 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1946 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1958 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1963 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row  1972 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   139 | INVALID_QUANTITY       | quantity_sold      | Invalid value: -2.0 (must be > 0) | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row   599 | INVALID_QUANTITY       | quantity_sold      | Invalid value: -2.0 (must be > 0) | Action: rejected
+2026-11-29 13:21:42 | INFO     |   Loaded 1846 transactions, rejected 158
+2026-11-29 13:21:42 | INFO     | 
+============================================================
+2026-11-29 13:21:42 | INFO     | Loading: inventory
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     |   Read 70 rows from inventory.csv
+2026-11-29 13:21:42 | INFO     |   Found 5 issue(s) in inventory:
+2026-11-29 13:21:42 | DEBUG    |     Row     7 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    21 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    35 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    49 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | DEBUG    |     Row    63 | INVALID_REFERENCE      | product_id         | References non-existent product_id=1007 | Action: rejected
+2026-11-29 13:21:42 | INFO     |   Loaded 65 inventory records, rejected 5
+2026-11-29 13:21:42 | INFO     | 
+============================================================
+2026-11-29 13:21:42 | INFO     | Loading: purchase_orders
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     |   Read 300 rows from purchase_orders.csv
+2026-11-29 13:21:42 | INFO     |   Found 56 issue(s) in purchase_orders:
+2026-11-29 13:21:42 | DEBUG    |     Row     3 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row     7 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    13 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    14 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    19 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    23 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    28 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    29 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    32 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    37 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    41 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    56 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    58 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    69 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    70 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    76 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    81 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    86 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    90 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    94 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row    95 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   106 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   109 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   115 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   118 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   126 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   127 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   133 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   137 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   161 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   165 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   173 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   185 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   187 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   193 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   203 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   205 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   211 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   221 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   224 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   232 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   233 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   234 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   241 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   243 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   246 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   254 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   258 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   262 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   269 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   271 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   281 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   288 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   289 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   293 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | DEBUG    |     Row   297 | MISSING_VALUE          | delivery_date      | Missing value for 'delivery_date' | Action: kept as NULL
+2026-11-29 13:21:42 | INFO     |   Loaded 300 purchase orders, rejected 0
+2026-11-29 13:21:42 | INFO     | 
+============================================================
+2026-11-29 13:21:42 | INFO     | ETL PIPELINE SUMMARY
+2026-11-29 13:21:42 | INFO     | ============================================================
+2026-11-29 13:21:42 | INFO     | 
+  Table                       Loaded   Rejected   Issues
+2026-11-29 13:21:42 | INFO     |   ------------------------- -------- ---------- --------
+2026-11-29 13:21:42 | INFO     |   stores                           5          0        1
+2026-11-29 13:21:42 | INFO     |   suppliers                        5          0        3
+2026-11-29 13:21:42 | INFO     |   products                        13          1        2
+2026-11-29 13:21:42 | INFO     |   sales_transactions            1846        158      158
+2026-11-29 13:21:42 | INFO     |   inventory                       65          5        5
+2026-11-29 13:21:42 | INFO     |   purchase_orders                300          0       56
+2026-11-29 13:21:42 | INFO     |   ------------------------- -------- ---------- --------
+2026-11-29 13:21:42 | INFO     |   TOTAL                         2234        164      225
+2026-11-29 13:21:42 | INFO     | 
+  Issues by Type:
+2026-11-29 13:21:42 | INFO     |     DUPLICATE                    14
+2026-11-29 13:21:42 | INFO     |     FORMAT_INCONSISTENCY          2
+2026-11-29 13:21:42 | INFO     |     FUTURE_DATE                   5
+2026-11-29 13:21:42 | INFO     |     INVALID_PRICE                 2
+2026-11-29 13:21:42 | INFO     |     INVALID_QUANTITY              2
+2026-11-29 13:21:42 | INFO     |     INVALID_REFERENCE           142
+2026-11-29 13:21:42 | INFO     |     MISSING_VALUE                58
+2026-11-29 13:21:42 | INFO     | 
+  Database Verification (row counts):
+2026-11-29 13:21:42 | INFO     |     stores                           5 rows
+2026-11-29 13:21:42 | INFO     |     suppliers                        5 rows
+2026-11-29 13:21:42 | INFO     |     products                        13 rows
+2026-11-29 13:21:42 | INFO     |     sales_transactions            1846 rows
+2026-11-29 13:21:42 | INFO     |     inventory                       65 rows
+2026-11-29 13:21:42 | INFO     |     purchase_orders                300 rows
+2026-11-29 13:21:42 | INFO     | 
+  Database file: C:\Users\mf781\Data Mart WareHouse\database\megamart.db
+2026-11-29 13:21:42 | INFO     |   Log file: C:\Users\mf781\Data Mart WareHouse\outputs\etl_log.txt
+2026-11-29 13:21:42 | INFO     | 
+============================================================
+2026-11-29 13:21:42 | INFO     | ETL Pipeline completed successfully!
+2026-11-29 13:21:42 | INFO     | ============================================================
+
+2026-11-29 13:21:42 | INFO     | Database connection closed
