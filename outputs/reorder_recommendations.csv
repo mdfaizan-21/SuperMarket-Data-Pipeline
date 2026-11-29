@@ -1,0 +1,66 @@
+store_name,product_name,category,quantity_on_hand,avg_daily_sales,lead_time_days,reorder_point,action
+HITEC City Store,Wheat Flour 1kg,Groceries,0,0.34,8.6,4.0,REORDER NOW
+Banjara Hills Store,Paneer 250g,Dairy,0,0.37,8.5,4.0,REORDER NOW
+Ameerpet Store,Basmati Rice 5kg,Groceries,0,0.4,8.6,5.0,REORDER NOW
+Kukatpally Store,Basmati Rice 5kg,Groceries,0,0.28,8.6,3.0,REORDER NOW
+Kukatpally Store,Mustard Oil 500ml,Cooking Oil,11,0.5,8.5,6.0,OK
+Kukatpally Store,Biscuits Mix 200g,Snacks,11,0.5,8.6,6.0,OK
+HITEC City Store,Refined Oil 1L,Cooking Oil,16,0.53,8.5,6.0,OK
+Banjara Hills Store,Wheat Flour 1kg,Groceries,20,0.48,8.6,6.0,OK
+HITEC City Store,Soap 125g,Personal Care,26,0.36,8.6,4.0,OK
+Ameerpet Store,Lays Chips 40g,Snacks,33,0.5,8.5,6.0,OK
+HITEC City Store,Amul Milk 1L,Dairy,36,0.42,8.3,5.0,OK
+Ameerpet Store,Shampoo 200ml,Personal Care,41,0.56,8.6,6.0,OK
+Banjara Hills Store,Mustard Oil 500ml,Cooking Oil,70,0.44,8.5,5.0,OK
+Dilsukhnagar Store,Biscuits Mix 200g,Snacks,75,0.45,8.6,5.0,OK
+Kukatpally Store,Paneer 250g,Dairy,77,0.55,8.5,6.0,OK
+Kukatpally Store,Wheat Flour 1kg,Groceries,84,0.34,8.6,4.0,OK
+Banjara Hills Store,Amul Milk 1L,Dairy,89,0.33,8.3,4.0,OK
+Ameerpet Store,Soap 125g,Personal Care,91,0.42,8.6,5.0,OK
+Banjara Hills Store,Lays Chips 40g,Snacks,107,0.42,8.5,5.0,OK
+Kukatpally Store,Shampoo 200ml,Personal Care,118,0.43,8.6,5.0,OK
+Dilsukhnagar Store,Coca Cola 1.5L,Beverages,133,0.42,8.6,5.0,OK
+Kukatpally Store,Lays Chips 40g,Snacks,149,0.57,8.5,7.0,OK
+Dilsukhnagar Store,Chili Powder 100g,Spices,156,0.38,8.2,4.0,OK
+Dilsukhnagar Store,Amul Milk 1L,Dairy,167,0.57,8.3,6.0,OK
+Kukatpally Store,Coca Cola 1.5L,Beverages,177,0.44,8.6,5.0,OK
+Banjara Hills Store,Shampoo 200ml,Personal Care,180,0.55,8.6,6.0,OK
+Banjara Hills Store,Basmati Rice 5kg,Groceries,187,0.42,8.6,5.0,OK
+Ameerpet Store,Chili Powder 100g,Spices,188,0.46,8.2,5.0,OK
+Ameerpet Store,Wheat Flour 1kg,Groceries,190,0.53,8.6,6.0,OK
+Dilsukhnagar Store,Mineral Water 1L,Beverages,190,0.41,8.2,5.0,OK
+Dilsukhnagar Store,Basmati Rice 5kg,Groceries,210,0.39,8.6,5.0,OK
+Dilsukhnagar Store,Shampoo 200ml,Personal Care,233,0.35,8.6,4.0,OK
+Dilsukhnagar Store,Mustard Oil 500ml,Cooking Oil,234,0.33,8.5,4.0,OK
+HITEC City Store,Basmati Rice 5kg,Groceries,237,0.4,8.6,5.0,OK
+Ameerpet Store,Amul Milk 1L,Dairy,248,0.41,8.3,5.0,OK
+Banjara Hills Store,Soap 125g,Personal Care,257,0.35,8.6,4.0,OK
+HITEC City Store,Biscuits Mix 200g,Snacks,263,0.45,8.6,5.0,OK
+Kukatpally Store,Refined Oil 1L,Cooking Oil,266,0.4,8.5,5.0,OK
+Kukatpally Store,Soap 125g,Personal Care,266,0.54,8.6,6.0,OK
+HITEC City Store,Chili Powder 100g,Spices,294,0.42,8.2,5.0,OK
+Dilsukhnagar Store,Soap 125g,Personal Care,316,0.51,8.6,6.0,OK
+HITEC City Store,Mineral Water 1L,Beverages,317,0.36,8.2,4.0,OK
+Banjara Hills Store,Chili Powder 100g,Spices,332,0.42,8.2,5.0,OK
+Dilsukhnagar Store,Wheat Flour 1kg,Groceries,335,0.51,8.6,6.0,OK
+Dilsukhnagar Store,Paneer 250g,Dairy,340,0.41,8.5,5.0,OK
+HITEC City Store,Shampoo 200ml,Personal Care,345,0.38,8.6,4.0,OK
+HITEC City Store,Paneer 250g,Dairy,353,0.45,8.5,5.0,OK
+Kukatpally Store,Amul Milk 1L,Dairy,356,0.44,8.3,5.0,OK
+Banjara Hills Store,Refined Oil 1L,Cooking Oil,363,0.45,8.5,5.0,OK
+Ameerpet Store,Refined Oil 1L,Cooking Oil,363,0.24,8.5,3.0,OK
+HITEC City Store,Lays Chips 40g,Snacks,376,0.36,8.5,4.0,OK
+Kukatpally Store,Mineral Water 1L,Beverages,377,0.43,8.2,5.0,OK
+HITEC City Store,Mustard Oil 500ml,Cooking Oil,385,0.35,8.5,4.0,OK
+Banjara Hills Store,Biscuits Mix 200g,Snacks,389,0.54,8.6,6.0,OK
+Dilsukhnagar Store,Lays Chips 40g,Snacks,394,0.35,8.5,4.0,OK
+HITEC City Store,Coca Cola 1.5L,Beverages,403,0.31,8.6,4.0,OK
+Ameerpet Store,Mustard Oil 500ml,Cooking Oil,422,0.5,8.5,6.0,OK
+Ameerpet Store,Paneer 250g,Dairy,424,0.36,8.5,4.0,OK
+Dilsukhnagar Store,Refined Oil 1L,Cooking Oil,431,0.45,8.5,5.0,OK
+Banjara Hills Store,Mineral Water 1L,Beverages,446,0.52,8.2,6.0,OK
+Ameerpet Store,Biscuits Mix 200g,Snacks,452,0.32,8.6,4.0,OK
+Kukatpally Store,Chili Powder 100g,Spices,477,0.41,8.2,5.0,OK
+Banjara Hills Store,Coca Cola 1.5L,Beverages,480,0.41,8.6,5.0,OK
+Ameerpet Store,Coca Cola 1.5L,Beverages,484,0.43,8.6,5.0,OK
+Ameerpet Store,Mineral Water 1L,Beverages,500,0.58,8.2,6.0,OK

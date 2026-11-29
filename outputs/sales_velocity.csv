@@ -1,0 +1,14 @@
+product_id,product_name,category,total_units_sold,active_days,units_per_active_day,avg_daily_velocity
+1010,Mineral Water 1L,Beverages,838,112,7.48,2.3
+1013,Shampoo 200ml,Personal Care,830,119,6.97,2.27
+1012,Biscuits Mix 200g,Snacks,825,125,6.6,2.26
+1002,Wheat Flour 1kg,Groceries,803,124,6.48,2.2
+1011,Lays Chips 40g,Snacks,799,125,6.39,2.19
+1014,Soap 125g,Personal Care,794,130,6.11,2.18
+1003,Amul Milk 1L,Dairy,791,117,6.76,2.17
+1004,Paneer 250g,Dairy,781,117,6.68,2.14
+1006,Mustard Oil 500ml,Cooking Oil,773,112,6.9,2.12
+1008,Chili Powder 100g,Spices,766,126,6.08,2.1
+1005,Refined Oil 1L,Cooking Oil,755,118,6.4,2.07
+1009,Coca Cola 1.5L,Beverages,732,117,6.26,2.01
+1001,Basmati Rice 5kg,Groceries,692,112,6.18,1.9
