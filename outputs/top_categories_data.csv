@@ -1,0 +1,16 @@
+store_id,store_name,rn,category,revenue
+1,HITEC City Store,1,Groceries,70490.0
+1,HITEC City Store,2,Cooking Oil,50880.0
+1,HITEC City Store,3,Dairy,37810.0
+2,Banjara Hills Store,1,Groceries,75945.0
+2,Banjara Hills Store,2,Cooking Oil,49725.0
+2,Banjara Hills Store,3,Dairy,31190.0
+3,Ameerpet Store,1,Groceries,72420.0
+3,Ameerpet Store,2,Cooking Oil,38000.0
+3,Ameerpet Store,3,Dairy,31720.0
+4,Kukatpally Store,1,Groceries,50275.0
+4,Kukatpally Store,2,Cooking Oil,48850.0
+4,Kukatpally Store,3,Dairy,44925.0
+5,Dilsukhnagar Store,1,Groceries,70375.0
+5,Dilsukhnagar Store,2,Cooking Oil,44980.0
+5,Dilsukhnagar Store,3,Dairy,38440.0

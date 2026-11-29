@@ -1,0 +1,6 @@
+store_id,store_name,location,manager_name,total_revenue,avg_txn_value,unique_products,market_share_pct,inventory_turnover,total_transactions,total_units_sold,out_of_stock,low_stock
+2,Banjara Hills Store,Banjara Hills,Priya Sharma,225455.0,604.44,13,21.0,9.28,373,2084,1,1
+1,HITEC City Store,HITEC City,Rajesh Kumar,213865.0,634.61,13,19.9,7.98,337,1874,1,3
+3,Ameerpet Store,Ameerpet,Amit Patel,211850.0,569.49,13,19.7,7.87,372,2080,1,2
+5,Dilsukhnagar Store,Dilsukhnagar,Venkat Reddy,211585.0,556.8,13,19.7,8.15,380,2016,0,0
+4,Kukatpally Store,Kukatpally,Vacant,210590.0,548.41,13,19.6,11.66,384,2125,1,2
