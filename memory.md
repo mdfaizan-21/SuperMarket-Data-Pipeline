@@ -211,3 +211,52 @@ TOTAL                       2234        164      225
 - `outputs/sales_insights.md` — **GENERATED** — Key findings and recommendations
 
 ---
+
+
+## Phase 4: Inventory Optimization
+
+**Date**: 2026-11-29
+**Branch**: `phase4/inventory-optimization`
+
+### What was done
+
+1. **Created inventory analysis SQL queries** (`database/inventory_analysis.sql`):
+   - Q1: Low stock / out-of-stock alerts with severity levels (OUT OF STOCK, CRITICAL, LOW)
+   - Q2: Sales velocity — avg daily units sold per product, using `COUNT(DISTINCT sale_date)`
+   - Q3: Overstock candidates — high inventory + low sales, with days-of-stock-remaining calculation
+   - Q4: Supplier delivery performance — avg/min/max delivery days per supplier
+   - Q5: Supplier reliability — on-time delivery rate (≤7 days threshold) with ratings
+   - Q6: Optimal reorder point — `(avg_daily_sales × lead_time) + safety_stock` using CTEs
+
+2. **Built Python inventory optimizer** (`scripts/inventory_optimizer.py`):
+   - Executes all 6 analyses and saves results as CSV files
+   - Generates inventory status pie chart and supplier scorecard bar chart
+   - Produces markdown insights report with stock alerts, velocity rankings, supplier scorecard, and reorder recommendations
+   - Reorder formula: `Reorder Point = (Avg Daily Sales × Avg Lead Time) + (Avg Daily Sales × 3 days safety)`
+
+3. **Generated outputs**:
+   - 6 CSV files (low_stock_alert, sales_velocity, overstock_candidates, supplier_performance, supplier_scorecard, reorder_recommendations)
+   - 2 charts (inventory status pie, supplier scorecard bar)
+   - Inventory insights markdown report
+
+### Key Findings
+- **4 items out of stock**: Wheat Flour (HITEC), Paneer (Banjara), Basmati Rice (Ameerpet & Kukatpally)
+- **12 total low-stock alerts** across all stores
+- **Fastest moving product**: Mineral Water 1L at 2.3 units/day
+- **Best supplier**: XYZ Foods Distribution (47.1% on-time) — all suppliers below 50% on-time
+- **4 product-store combinations need immediate reorder**
+
+### Strategy & Methodology
+- **Reorder point formula**: Industry-standard approach using average daily sales, supplier lead time, and safety stock buffer (3 days).
+- **Supplier scoring**: On-time defined as ≤7 days from order to delivery. Rating bands: Excellent (≥80%), Good (≥60%), Fair (≥40%), Poor (<40%).
+- **CTE-based queries**: Used Common Table Expressions for multi-step calculations (daily sales → lead time → reorder point) keeping queries readable.
+
+### Files Changed
+- `database/inventory_analysis.sql` — **NEW** — 6 inventory/supplier queries
+- `scripts/inventory_optimizer.py` — **NEW** — Analyzer, chart generator, report builder
+- `outputs/low_stock_alert.csv` through `outputs/reorder_recommendations.csv` — **GENERATED**
+- `outputs/charts/inventory_status.png` — **GENERATED**
+- `outputs/charts/supplier_scorecard.png` — **GENERATED**
+- `outputs/inventory_insights.md` — **GENERATED**
+
+---

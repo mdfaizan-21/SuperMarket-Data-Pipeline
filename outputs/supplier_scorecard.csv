@@ -1,0 +1,6 @@
+supplier_id,supplier_name,total_orders,on_time,late,pending,on_time_pct
+2,XYZ Foods Distribution,59,24,27,8,47.1
+5,Premium Imports Ltd,59,22,27,10,44.9
+3,Fresh Produce Co,62,21,27,14,43.8
+1,ABC Wholesale Pvt Ltd,50,18,25,7,41.9
+4,Dairy Supplies International,70,22,31,17,41.5

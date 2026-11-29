@@ -1,0 +1,13 @@
+store_name,location,product_name,category,quantity_on_hand,stock_status
+HITEC City Store,HITEC City,Wheat Flour 1kg,Groceries,0,OUT OF STOCK
+Banjara Hills Store,Banjara Hills,Paneer 250g,Dairy,0,OUT OF STOCK
+Ameerpet Store,Ameerpet,Basmati Rice 5kg,Groceries,0,OUT OF STOCK
+Kukatpally Store,Kukatpally,Basmati Rice 5kg,Groceries,0,OUT OF STOCK
+Kukatpally Store,Kukatpally,Mustard Oil 500ml,Cooking Oil,11,CRITICAL
+Kukatpally Store,Kukatpally,Biscuits Mix 200g,Snacks,11,CRITICAL
+HITEC City Store,HITEC City,Refined Oil 1L,Cooking Oil,16,CRITICAL
+Banjara Hills Store,Banjara Hills,Wheat Flour 1kg,Groceries,20,LOW
+HITEC City Store,HITEC City,Soap 125g,Personal Care,26,LOW
+Ameerpet Store,Ameerpet,Lays Chips 40g,Snacks,33,LOW
+HITEC City Store,HITEC City,Amul Milk 1L,Dairy,36,LOW
+Ameerpet Store,Ameerpet,Shampoo 200ml,Personal Care,41,LOW
