@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaMart Store Performance Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; }
+        .header { background: linear-gradient(135deg, #1a237e, #283593); color: white; padding: 24px 40px; }
+        .header h1 { font-size: 28px; margin-bottom: 4px; }
+        .header p { font-size: 14px; opacity: 0.85; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        /* Chain Summary */
+        .chain-summary { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .summary-card { flex: 1; min-width: 200px; background: white; border-radius: 10px; padding: 20px;
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+        .summary-card .value { font-size: 28px; font-weight: 700; color: #1a237e; }
+        .summary-card .label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+        /* Store Cards */
+        .store-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .store-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .store-card h3 { color: #1a237e; margin-bottom: 4px; font-size: 18px; }
+        .store-card .location { color: #666; font-size: 13px; margin-bottom: 12px; }
+        .store-card .manager { color: #888; font-size: 12px; margin-bottom: 12px; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .kpi { text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px; }
+        .kpi .kpi-value { font-size: 20px; font-weight: 700; }
+        .kpi .kpi-label { font-size: 11px; color: #888; text-transform: uppercase; }
+        .kpi.revenue .kpi-value { color: #2e7d32; }
+        .kpi.share .kpi-value { color: #1565c0; }
+        .kpi.txn .kpi-value { color: #e65100; }
+        .kpi.turnover .kpi-value { color: #6a1b9a; }
+
+        .cat-badges { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+        .cat-badge { background: #e8eaf6; color: #283593; padding: 3px 10px; border-radius: 12px; font-size: 11px; }
+
+        .stock-alert { margin-top: 10px; font-size: 12px; }
+        .alert-red { color: #d32f2f; font-weight: 600; }
+        .alert-orange { color: #f57c00; }
+
+        /* Table */
+        .data-table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden;
+                      box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 24px; }
+        .data-table th { background: #1a237e; color: white; padding: 12px 16px; text-align: left; font-size: 13px; }
+        .data-table td { padding: 10px 16px; border-bottom: 1px solid #eee; font-size: 13px; }
+        .data-table tr:hover { background: #f5f5f5; }
+        .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+        .section-title { font-size: 20px; font-weight: 700; color: #1a237e; margin: 24px 0 12px; }
+        .footer { text-align: center; padding: 20px; color: #999; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🛒 MegaMart Store Performance Dashboard</h1>
+    <p>Comparative analysis across 5 stores — January to December 2024</p>
+</div>
+
+<div class="container">
+
+    <!-- Chain Summary -->
+    <div class="chain-summary">
+        <div class="summary-card">
+            <div class="value">₹1,073,345</div>
+            <div class="label">Total Chain Revenue</div>
+        </div>
+        <div class="summary-card">
+            <div class="value">1,846</div>
+            <div class="label">Total Transactions</div>
+        </div>
+        <div class="summary-card">
+            <div class="value">10,179</div>
+            <div class="label">Total Units Sold</div>
+        </div>
+        <div class="summary-card">
+            <div class="value">5</div>
+            <div class="label">Active Stores</div>
+        </div>
+    </div>
+
+    <!-- Store Cards -->
+    <div class="section-title">Store Performance Cards</div>
+    <div class="store-grid">
+
+        <div class="store-card">
+            <h3>Banjara Hills Store</h3>
+            <div class="location">📍 Banjara Hills</div>
+            <div class="manager">👤 Manager: Priya Sharma</div>
+            <div class="kpi-grid">
+                <div class="kpi revenue">
+                    <div class="kpi-value">₹225,455.00</div>
+                    <div class="kpi-label">Revenue</div>
+                </div>
+                <div class="kpi share">
+                    <div class="kpi-value">21.0%</div>
+                    <div class="kpi-label">Market Share</div>
+                </div>
+                <div class="kpi txn">
+                    <div class="kpi-value">₹604.44</div>
+                    <div class="kpi-label">Avg Txn Value</div>
+                </div>
+                <div class="kpi turnover">
+                    <div class="kpi-value">9.28x</div>
+                    <div class="kpi-label">Inv. Turnover</div>
+                </div>
+            </div>
+            <div class="cat-badges"><span class="cat-badge">Groceries</span><span class="cat-badge">Cooking Oil</span><span class="cat-badge">Dairy</span></div>
+            <div class="stock-alert"><span class="alert-red">🔴 1 out of stock</span> <span class="alert-orange">🟡 1 low stock</span></div>
+        </div>
+
+        <div class="store-card">
+            <h3>HITEC City Store</h3>
+            <div class="location">📍 HITEC City</div>
+            <div class="manager">👤 Manager: Rajesh Kumar</div>
+            <div class="kpi-grid">
+                <div class="kpi revenue">
+                    <div class="kpi-value">₹213,865.00</div>
+                    <div class="kpi-label">Revenue</div>
+                </div>
+                <div class="kpi share">
+                    <div class="kpi-value">19.9%</div>
+                    <div class="kpi-label">Market Share</div>
+                </div>
+                <div class="kpi txn">
+                    <div class="kpi-value">₹634.61</div>
+                    <div class="kpi-label">Avg Txn Value</div>
+                </div>
+                <div class="kpi turnover">
+                    <div class="kpi-value">7.98x</div>
+                    <div class="kpi-label">Inv. Turnover</div>
+                </div>
+            </div>
+            <div class="cat-badges"><span class="cat-badge">Groceries</span><span class="cat-badge">Cooking Oil</span><span class="cat-badge">Dairy</span></div>
+            <div class="stock-alert"><span class="alert-red">🔴 1 out of stock</span> <span class="alert-orange">🟡 3 low stock</span></div>
+        </div>
+
+        <div class="store-card">
+            <h3>Ameerpet Store</h3>
+            <div class="location">📍 Ameerpet</div>
+            <div class="manager">👤 Manager: Amit Patel</div>
+            <div class="kpi-grid">
+                <div class="kpi revenue">
+                    <div class="kpi-value">₹211,850.00</div>
+                    <div class="kpi-label">Revenue</div>
+                </div>
+                <div class="kpi share">
+                    <div class="kpi-value">19.7%</div>
+                    <div class="kpi-label">Market Share</div>
+                </div>
+                <div class="kpi txn">
+                    <div class="kpi-value">₹569.49</div>
+                    <div class="kpi-label">Avg Txn Value</div>
+                </div>
+                <div class="kpi turnover">
+                    <div class="kpi-value">7.87x</div>
+                    <div class="kpi-label">Inv. Turnover</div>
+                </div>
+            </div>
+            <div class="cat-badges"><span class="cat-badge">Groceries</span><span class="cat-badge">Cooking Oil</span><span class="cat-badge">Dairy</span></div>
+            <div class="stock-alert"><span class="alert-red">🔴 1 out of stock</span> <span class="alert-orange">🟡 2 low stock</span></div>
+        </div>
+
+        <div class="store-card">
+            <h3>Dilsukhnagar Store</h3>
+            <div class="location">📍 Dilsukhnagar</div>
+            <div class="manager">👤 Manager: Venkat Reddy</div>
+            <div class="kpi-grid">
+                <div class="kpi revenue">
+                    <div class="kpi-value">₹211,585.00</div>
+                    <div class="kpi-label">Revenue</div>
+                </div>
+                <div class="kpi share">
+                    <div class="kpi-value">19.7%</div>
+                    <div class="kpi-label">Market Share</div>
+                </div>
+                <div class="kpi txn">
+                    <div class="kpi-value">₹556.80</div>
+                    <div class="kpi-label">Avg Txn Value</div>
+                </div>
+                <div class="kpi turnover">
+                    <div class="kpi-value">8.15x</div>
+                    <div class="kpi-label">Inv. Turnover</div>
+                </div>
+            </div>
+            <div class="cat-badges"><span class="cat-badge">Groceries</span><span class="cat-badge">Cooking Oil</span><span class="cat-badge">Dairy</span></div>
+            <div class="stock-alert"></div>
+        </div>
+
+        <div class="store-card">
+            <h3>Kukatpally Store</h3>
+            <div class="location">📍 Kukatpally</div>
+            <div class="manager">👤 Manager: Vacant</div>
+            <div class="kpi-grid">
+                <div class="kpi revenue">
+                    <div class="kpi-value">₹210,590.00</div>
+                    <div class="kpi-label">Revenue</div>
+                </div>
+                <div class="kpi share">
+                    <div class="kpi-value">19.6%</div>
+                    <div class="kpi-label">Market Share</div>
+                </div>
+                <div class="kpi txn">
+                    <div class="kpi-value">₹548.41</div>
+                    <div class="kpi-label">Avg Txn Value</div>
+                </div>
+                <div class="kpi turnover">
+                    <div class="kpi-value">11.66x</div>
+                    <div class="kpi-label">Inv. Turnover</div>
+                </div>
+            </div>
+            <div class="cat-badges"><span class="cat-badge">Groceries</span><span class="cat-badge">Cooking Oil</span><span class="cat-badge">Dairy</span></div>
+            <div class="stock-alert"><span class="alert-red">🔴 1 out of stock</span> <span class="alert-orange">🟡 2 low stock</span></div>
+        </div>
+
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="section-title">KPI Comparison Table</div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Store</th>
+                <th>Location</th>
+                <th class="num">Revenue</th>
+                <th class="num">Avg Txn</th>
+                <th class="num">Products</th>
+                <th class="num">Share</th>
+                <th class="num">Turnover</th>
+                <th class="num">Transactions</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td><strong>Banjara Hills Store</strong></td>
+                <td>Banjara Hills</td>
+                <td class="num">₹225,455.00</td>
+                <td class="num">₹604.44</td>
+                <td class="num">13</td>
+                <td class="num">21.0%</td>
+                <td class="num">9.28x</td>
+                <td class="num">373</td>
+            </tr>
+            <tr>
+                <td><strong>HITEC City Store</strong></td>
+                <td>HITEC City</td>
+                <td class="num">₹213,865.00</td>
+                <td class="num">₹634.61</td>
+                <td class="num">13</td>
+                <td class="num">19.9%</td>
+                <td class="num">7.98x</td>
+                <td class="num">337</td>
+            </tr>
+            <tr>
+                <td><strong>Ameerpet Store</strong></td>
+                <td>Ameerpet</td>
+                <td class="num">₹211,850.00</td>
+                <td class="num">₹569.49</td>
+                <td class="num">13</td>
+                <td class="num">19.7%</td>
+                <td class="num">7.87x</td>
+                <td class="num">372</td>
+            </tr>
+            <tr>
+                <td><strong>Dilsukhnagar Store</strong></td>
+                <td>Dilsukhnagar</td>
+                <td class="num">₹211,585.00</td>
+                <td class="num">₹556.80</td>
+                <td class="num">13</td>
+                <td class="num">19.7%</td>
+                <td class="num">8.15x</td>
+                <td class="num">380</td>
+            </tr>
+            <tr>
+                <td><strong>Kukatpally Store</strong></td>
+                <td>Kukatpally</td>
+                <td class="num">₹210,590.00</td>
+                <td class="num">₹548.41</td>
+                <td class="num">13</td>
+                <td class="num">19.6%</td>
+                <td class="num">11.66x</td>
+                <td class="num">384</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Top Categories -->
+    <div class="section-title">Top 3 Categories by Store</div>
+    <table class="data-table">
+        <thead>
+            <tr><th>Store</th><th>Rank</th><th>Category</th><th class="num">Revenue</th></tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td>HITEC City Store</td>
+                <td>#1</td>
+                <td>Groceries</td>
+                <td class="num">₹70,490.00</td>
+            </tr>
+            <tr>
+                <td>HITEC City Store</td>
+                <td>#2</td>
+                <td>Cooking Oil</td>
+                <td class="num">₹50,880.00</td>
+            </tr>
+            <tr>
+                <td>HITEC City Store</td>
+                <td>#3</td>
+                <td>Dairy</td>
+                <td class="num">₹37,810.00</td>
+            </tr>
+            <tr>
+                <td>Banjara Hills Store</td>
+                <td>#1</td>
+                <td>Groceries</td>
+                <td class="num">₹75,945.00</td>
+            </tr>
+            <tr>
+                <td>Banjara Hills Store</td>
+                <td>#2</td>
+                <td>Cooking Oil</td>
+                <td class="num">₹49,725.00</td>
+            </tr>
+            <tr>
+                <td>Banjara Hills Store</td>
+                <td>#3</td>
+                <td>Dairy</td>
+                <td class="num">₹31,190.00</td>
+            </tr>
+            <tr>
+                <td>Ameerpet Store</td>
+                <td>#1</td>
+                <td>Groceries</td>
+                <td class="num">₹72,420.00</td>
+            </tr>
+            <tr>
+                <td>Ameerpet Store</td>
+                <td>#2</td>
+                <td>Cooking Oil</td>
+                <td class="num">₹38,000.00</td>
+            </tr>
+            <tr>
+                <td>Ameerpet Store</td>
+                <td>#3</td>
+                <td>Dairy</td>
+                <td class="num">₹31,720.00</td>
+            </tr>
+            <tr>
+                <td>Kukatpally Store</td>
+                <td>#1</td>
+                <td>Groceries</td>
+                <td class="num">₹50,275.00</td>
+            </tr>
+            <tr>
+                <td>Kukatpally Store</td>
+                <td>#2</td>
+                <td>Cooking Oil</td>
+                <td class="num">₹48,850.00</td>
+            </tr>
+            <tr>
+                <td>Kukatpally Store</td>
+                <td>#3</td>
+                <td>Dairy</td>
+                <td class="num">₹44,925.00</td>
+            </tr>
+            <tr>
+                <td>Dilsukhnagar Store</td>
+                <td>#1</td>
+                <td>Groceries</td>
+                <td class="num">₹70,375.00</td>
+            </tr>
+            <tr>
+                <td>Dilsukhnagar Store</td>
+                <td>#2</td>
+                <td>Cooking Oil</td>
+                <td class="num">₹44,980.00</td>
+            </tr>
+            <tr>
+                <td>Dilsukhnagar Store</td>
+                <td>#3</td>
+                <td>Dairy</td>
+                <td class="num">₹38,440.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="footer">
+    MegaMart Data Engineering Pipeline — Generated on 2026-11-29 15:06
+    &nbsp;|&nbsp; Data period: Jan–Dec 2024
+</div>
+
+</body>
+</html>

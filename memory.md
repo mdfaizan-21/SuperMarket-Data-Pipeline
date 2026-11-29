@@ -260,3 +260,64 @@ TOTAL                       2234        164      225
 - `outputs/inventory_insights.md` — **GENERATED**
 
 ---
+
+
+## Phase 5: Store Performance Dashboard
+
+**Date**: 2026-11-29
+**Branch**: `phase5/store-performance-dashboard`
+
+### What was done
+
+1. **Created comprehensive KPI queries** (`database/comprehensive_kpi_queries.sql`):
+   - KPI 1: Total revenue by store
+   - KPI 2: Average transaction value
+   - KPI 3: Number of unique products sold
+   - KPI 4: Inventory turnover ratio (`total_sold / avg_inventory`)
+   - KPI 5: Top 3 categories by sales per store (ROW_NUMBER window function)
+   - KPI 6: Market share (store revenue / chain total × 100)
+   - KPI 7: Month-over-month trend with LAG()
+   - Combined dashboard view query (all core KPIs in one SELECT)
+
+2. **Built full ETL pipeline** (`scripts/etl_pipeline.py`):
+   - `DashboardETL` class with Extract → Transform → Load pattern
+   - Extract: Runs 5 SQL queries to gather all dashboard data
+   - Transform: Handles NULLs, formats currency, computes derived metrics
+   - Load CSV: Saves `dashboard_data.csv`, `monthly_trend_data.csv`, `top_categories_data.csv`
+   - Load Charts: Combined 2×2 matplotlib dashboard (revenue bars, market share pie, avg txn bar, monthly trends)
+   - Load HTML: Generates a complete styled HTML dashboard with:
+     - Chain summary cards (total revenue, transactions, units, stores)
+     - Individual store performance cards with KPI grids, top categories, stock alerts
+     - Full KPI comparison table
+     - Top 3 categories table per store
+     - Responsive CSS grid layout with professional styling
+
+3. **Generated outputs**:
+   - `outputs/dashboard_data.csv` — All KPIs per store
+   - `outputs/monthly_trend_data.csv` — Monthly revenue breakdown
+   - `outputs/top_categories_data.csv` — Top categories per store
+   - `outputs/dashboard.html` — Complete HTML dashboard (no external dependencies)
+   - `outputs/charts/dashboard_combined.png` — 2×2 chart grid
+
+### Key Results
+- **Chain total revenue**: ₹1,073,345.00
+- **Top store**: Banjara Hills (₹225,455 / 21.0% market share)
+- **Highest avg transaction**: HITEC City Store (₹634.61)
+- **All stores sell 13 products** across 7 categories — equal product diversity
+
+### Strategy & Methodology
+- **ETL class pattern**: Clean Extract → Transform → Load separation for repeatability and testability.
+- **Self-contained HTML**: Dashboard uses only inline CSS — no external dependencies like Bootstrap or CDN links. Opens in any browser.
+- **Defense against NULLs**: `COALESCE()` for nullable manager_name, `NULLIF()` to prevent division by zero in turnover calculation.
+- **Multiple output formats**: CSV for further analysis, HTML for business users, PNG for presentations.
+
+### Files Changed
+- `database/comprehensive_kpi_queries.sql` — **NEW** — 7 KPI queries + combined view
+- `scripts/etl_pipeline.py` — **NEW** — Full ETL pipeline class with HTML dashboard generator
+- `outputs/dashboard_data.csv` — **GENERATED**
+- `outputs/monthly_trend_data.csv` — **GENERATED**
+- `outputs/top_categories_data.csv` — **GENERATED**
+- `outputs/dashboard.html` — **GENERATED** — Complete HTML dashboard
+- `outputs/charts/dashboard_combined.png` — **GENERATED** — 2×2 combined chart
+
+---

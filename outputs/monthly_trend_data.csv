@@ -1,0 +1,61 @@
+store_id,store_name,month,revenue,transactions
+1,HITEC City Store,2024-01,17840.0,34
+1,HITEC City Store,2024-02,18240.0,21
+1,HITEC City Store,2024-03,19755.0,23
+1,HITEC City Store,2024-04,18350.0,30
+1,HITEC City Store,2024-05,21605.0,33
+1,HITEC City Store,2024-06,13645.0,18
+1,HITEC City Store,2024-07,17010.0,24
+1,HITEC City Store,2024-08,17010.0,33
+1,HITEC City Store,2024-09,20230.0,31
+1,HITEC City Store,2024-10,7920.0,23
+1,HITEC City Store,2024-11,22120.0,37
+1,HITEC City Store,2024-12,20140.0,30
+2,Banjara Hills Store,2024-01,26110.0,33
+2,Banjara Hills Store,2024-02,15765.0,31
+2,Banjara Hills Store,2024-03,19610.0,33
+2,Banjara Hills Store,2024-04,11380.0,24
+2,Banjara Hills Store,2024-05,10250.0,24
+2,Banjara Hills Store,2024-06,17610.0,33
+2,Banjara Hills Store,2024-07,21040.0,29
+2,Banjara Hills Store,2024-08,21755.0,34
+2,Banjara Hills Store,2024-09,23795.0,31
+2,Banjara Hills Store,2024-10,13335.0,24
+2,Banjara Hills Store,2024-11,23040.0,37
+2,Banjara Hills Store,2024-12,21765.0,40
+3,Ameerpet Store,2024-01,15760.0,29
+3,Ameerpet Store,2024-02,11690.0,27
+3,Ameerpet Store,2024-03,21005.0,37
+3,Ameerpet Store,2024-04,14815.0,25
+3,Ameerpet Store,2024-05,18850.0,32
+3,Ameerpet Store,2024-06,24930.0,39
+3,Ameerpet Store,2024-07,20105.0,28
+3,Ameerpet Store,2024-08,13805.0,39
+3,Ameerpet Store,2024-09,17865.0,24
+3,Ameerpet Store,2024-10,28705.0,34
+3,Ameerpet Store,2024-11,10160.0,24
+3,Ameerpet Store,2024-12,14160.0,34
+4,Kukatpally Store,2024-01,12855.0,21
+4,Kukatpally Store,2024-02,10820.0,30
+4,Kukatpally Store,2024-03,13430.0,23
+4,Kukatpally Store,2024-04,22655.0,33
+4,Kukatpally Store,2024-05,25495.0,36
+4,Kukatpally Store,2024-06,16965.0,33
+4,Kukatpally Store,2024-07,19605.0,33
+4,Kukatpally Store,2024-08,21500.0,43
+4,Kukatpally Store,2024-09,14580.0,36
+4,Kukatpally Store,2024-10,22945.0,38
+4,Kukatpally Store,2024-11,12320.0,26
+4,Kukatpally Store,2024-12,17420.0,32
+5,Dilsukhnagar Store,2024-01,25265.0,39
+5,Dilsukhnagar Store,2024-02,19065.0,33
+5,Dilsukhnagar Store,2024-03,29085.0,56
+5,Dilsukhnagar Store,2024-04,12295.0,29
+5,Dilsukhnagar Store,2024-05,10255.0,24
+5,Dilsukhnagar Store,2024-06,26360.0,37
+5,Dilsukhnagar Store,2024-07,7990.0,21
+5,Dilsukhnagar Store,2024-08,10395.0,30
+5,Dilsukhnagar Store,2024-09,15505.0,27
+5,Dilsukhnagar Store,2024-10,21235.0,34
+5,Dilsukhnagar Store,2024-11,17290.0,24
+5,Dilsukhnagar Store,2024-12,16845.0,26
