@@ -374,5 +374,5 @@ TOTAL                       2234        164      225
 | Documentation files | 3 |
 | Total queries written | 20+ |
 | Data quality issues handled | 225 |
-| Charts generated | 8 |
+| Charts generated | 6 |
 | Output files | 20+ |
